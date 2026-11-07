@@ -52,7 +52,7 @@ input:focus {
     outline-offset: 3px;
 }
 
-form {
+.email-form {
     display: grid;
     grid-template-areas:
         "email email"
