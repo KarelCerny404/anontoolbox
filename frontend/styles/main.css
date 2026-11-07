@@ -90,10 +90,10 @@ button {
     font-family: 'Roboto';
 }
 
-#email-button-random {
+#button-random {
     grid-column: 1;
 }
 
-#email-button-generate {
+#button-generate {
     grid-column: 2;
 }
