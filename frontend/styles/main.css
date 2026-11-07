@@ -28,3 +28,67 @@ body {
     color: #f5f5f5;
     background-image: url('../public/assets/background.jpg');
 }
+
+
+/* EMAIL FORM */
+
+input {
+    color: #a1a1a1;
+    background-color: #1a1a1a;
+    border: 3px dashed;
+    border-radius: 0.5rem;
+    outline: none;
+    max-width: 100%;
+    display: block;
+    font-size: clamp(14px, 4vw, 36px);
+    margin-inline: auto;
+    padding: 4px 6px 4px 6px;
+    font-family: 'Roboto';
+}
+
+input:focus {
+    outline: 3px solid;
+    outline-offset: 3px;
+}
+
+form {
+    display: grid;
+    grid-template-areas:
+        "email email"
+        "input input"
+        "buttons buttons";
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: fit-content;
+    margin-inline: auto;
+    row-gap: clamp(6px, 1vh, 16px);
+    column-gap: clamp(4px, 1vw, 10px);
+}
+
+#alias-input {
+    grid-area: input;
+}
+
+#email-input {
+    grid-area: email;
+}
+
+button {
+    grid-area: buttons;
+    display: inline-block;
+    font-size: clamp(10px, 2vw, 20px);
+    height: 2.5em;
+    color: #a1a1a1;
+    background-color: #1a1a1a;
+    border-radius: 0.5rem;
+    border: 3px double;
+    font-family: 'Roboto';
+}
+
+#email-button-random {
+    grid-column: 1;
+}
+
+#email-button-generate {
+    grid-column: 2;
+}
