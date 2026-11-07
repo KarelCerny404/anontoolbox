@@ -30,6 +30,10 @@ body {
     background-image: url('../public/assets/background.jpg');
 }
 
+button:hover {
+    cursor: pointer;
+}
+
 
 /* EMAIL FORM */
 
