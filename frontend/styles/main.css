@@ -84,6 +84,7 @@ input:focus {
     font-family: 'Roboto';
     color: #a1a1a1;
     cursor: pointer;
+    user-select: none;
 }
 
 button {
