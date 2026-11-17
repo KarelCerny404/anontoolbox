@@ -26,4 +26,8 @@ export function setupAliasToggle() {
             generateButton.style.gridColumn = '';
         }
     });
+    if (aliasInput.disabled) {
+        aliasToggle.click();
+    }
+    aliasToggle.click();
 }
