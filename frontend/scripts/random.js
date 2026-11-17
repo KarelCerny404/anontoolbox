@@ -11,7 +11,7 @@ export function setupRandomAlias() {
 
 
     async function loadWordlist() {
-        const response = await fetch(wordlistUrl)
+        const response = await fetch(wordlistUrl);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const text = await response.text();

@@ -16,7 +16,7 @@ export function setupAliasToggle() {
                 randomButton.click();
             }
             aliasInput.disabled = true;
-            aliasInput.style.color = '#636363'
+            aliasInput.style.color = '#636363';
             randomButton.style.display = 'none';
             generateButton.style.gridColumn = 'span 2';
         } else {
