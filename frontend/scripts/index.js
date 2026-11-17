@@ -5,5 +5,5 @@ import { setupRandomAlias } from './random.js'
 
 loadSharedHead();
 document.getElementById('aliasInput').addEventListener('keydown', catchCharacter)
-setupAliasToggle();
 setupRandomAlias();
+setupAliasToggle();
