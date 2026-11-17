@@ -1,49 +1,35 @@
 const wordlistUrl = '../public/assets/wordlist.txt'; // URL of wordlist
-const randomButton = document.getElementById('randomButton');
-const aliasInput = document.getElementById('aliasInput');
-var words = new Array;
-var loaded = false; // flag for status of wordlist, true for loaded, false for not loaded
-
+let words = [];
 
 /* Load wordlist from wordlistUrl 
- * Set loaded flag to true
+ * Generate random words on button click
+ * Fill random words to alias input field
  */ 
-function loadWordlist() {
-    fetch(wordlistUrl)
-        .then(response => {
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            return response.text();
-        })
-        .then(text => {
-            words = text.split(/\r?\n/);
-            loaded = true;
-        })
-        .catch(err => console.error('Failed to load file:', err));
-}
+export function setupRandomAlias() {
+    const randomButton = document.getElementById('randomButton');
+    const aliasInput = document.getElementById('aliasInput');
 
 
-// Return a random integer between min and max
-function randomInRange(min, max) {
-    if (min > max) [min, max] = [max, min];
+    async function loadWordlist() {
+        const response = await fetch(wordlistUrl)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    return Math.floor(Math.random() * (max - min) + min);
-}
-
-
-/* If not wordlist is not loaded, load it
- * Set alias field's value to three random words spaced by '-'
- */
-function onRandomClick() {
-    if (!loaded) {
-        loadWordlist();
+        const text = await response.text();
+        words = text.split(/\r?\n/).filter(Boolean);
     }
-    aliasInput.value = words[randomInRange(0, 2048)] + "-" + words[randomInRange(0, 2048)] + "-" + words[randomInRange(0, 2048)];
+
+    function randomWord() {
+        return words[Math.floor(Math.random() * words.length)];
+    }
+
+    async function onRandomClick() {
+        try {
+            if (words.length === 0) await loadWordlist();
+
+            aliasInput.value = `${randomWord()}-${randomWord()}-${randomWord()}`;
+        } catch (err) {
+            console.error('Failed to load wordlist:', err);
+        }
+    }
+    randomButton.addEventListener('click', onRandomClick);
 }
-
-
-// Load wordlist when the site loads
-document.addEventListener('DOMContentLoaded', loadWordlist);
-
-
-// Listen to 'random' button clicks
-randomButton.addEventListener('click', onRandomClick);

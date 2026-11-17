@@ -1,3 +1,4 @@
+const aliasToggle = document.getElementById('aliasToggle');
 const aliasInput = document.getElementById('aliasInput');
 const randomButton = document.getElementById('randomButton');
 const generateButton = document.getElementById('generateButton');
@@ -8,19 +9,21 @@ const generateButton = document.getElementById('generateButton');
  * OR (enable alias input field AND random button)
  * on alias toggle
  */
-document.getElementById('aliasToggle').addEventListener('click', () => {
-    if (!aliasInput.disabled) {
-        if (!aliasInput.value) {
-            randomButton.click();
+export function setupAliasToggle() {
+    aliasToggle.addEventListener('click', () => {
+        if (!aliasInput.disabled) {
+            if (!aliasInput.value) {
+                randomButton.click();
+            }
+            aliasInput.disabled = true;
+            aliasInput.style.color = '#636363'
+            randomButton.style.display = 'none';
+            generateButton.style.gridColumn = 'span 2';
+        } else {
+            aliasInput.disabled = false;
+            aliasInput.style.color = '';
+            randomButton.style.display = '';
+            generateButton.style.gridColumn = '';
         }
-        aliasInput.disabled = true;
-        aliasInput.style.color = '#636363'
-        randomButton.style.display = 'none';
-        generateButton.style.gridColumn = 'span 2';
-    } else {
-        aliasInput.disabled = false;
-        aliasInput.style.color = '';
-        randomButton.style.display = '';
-        generateButton.style.gridColumn = '';
-    }
-});
+    });
+}

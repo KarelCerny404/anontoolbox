@@ -1,7 +1,7 @@
 /* On keydown
  * If key forbidden, prevent typing it
  */
-function catchCharacter() {
+export function catchCharacter() {
     var e = event || window.event;
     var key = e.key || e.which;
     const aliasField = document.getElementById('aliasInput');
