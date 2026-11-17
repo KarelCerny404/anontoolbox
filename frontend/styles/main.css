@@ -61,6 +61,7 @@ input:focus {
     grid-template-areas:
         "email email"
         "input input"
+        "toggle toggle"
         "buttons buttons";
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -76,6 +77,13 @@ input:focus {
 
 #email-input {
     grid-area: email;
+}
+
+#alias-toggle {
+    grid-area: toggle;
+    font-family: 'Roboto';
+    color: #a1a1a1;
+    cursor: pointer;
 }
 
 button {
