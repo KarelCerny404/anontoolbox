@@ -56,7 +56,7 @@ input:focus {
     outline-offset: 3px;
 }
 
-.email-form {
+.emailForm {
     display: grid;
     grid-template-areas:
         "email email"
@@ -71,15 +71,15 @@ input:focus {
     column-gap: clamp(4px, 1vw, 10px);
 }
 
-#alias-input {
+#aliasInput {
     grid-area: input;
 }
 
-#email-input {
+#emailInput {
     grid-area: email;
 }
 
-#alias-toggle {
+#aliasToggle {
     grid-area: toggle;
     font-family: 'Roboto';
     color: #a1a1a1;
@@ -98,10 +98,10 @@ button {
     font-family: 'Roboto';
 }
 
-#button-random {
+#randomButton {
     grid-column: 1;
 }
 
-#button-generate {
+#generateButton {
     grid-column: 2;
 }

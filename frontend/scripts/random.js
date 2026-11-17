@@ -1,6 +1,6 @@
 const wordlistUrl = '../public/assets/wordlist.txt'; // URL of wordlist
-const randomButton = document.getElementById('email-button-random');
-const aliasInput = document.getElementById('alias-input');
+const randomButton = document.getElementById('randomButton');
+const aliasInput = document.getElementById('aliasInput');
 var words = new Array;
 var loaded = false; // flag for status of wordlist, true for loaded, false for not loaded
 

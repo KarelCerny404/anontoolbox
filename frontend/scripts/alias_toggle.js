@@ -1,6 +1,6 @@
-const aliasInput = document.getElementById('alias-input');
-const randomButton = document.getElementById('button-random');
-const generateButton = document.getElementById('button-generate');
+const aliasInput = document.getElementById('aliasInput');
+const randomButton = document.getElementById('randomButton');
+const generateButton = document.getElementById('generateButton');
 
 
 /* (Disable alias input  field and  random  button
@@ -8,7 +8,7 @@ const generateButton = document.getElementById('button-generate');
  * OR (enable alias input field AND random button)
  * on alias toggle
  */
-document.getElementById('alias-toggle').addEventListener('click', () => {
+document.getElementById('aliasToggle').addEventListener('click', () => {
     if (!aliasInput.disabled) {
         if (!aliasInput.value) {
             randomButton.click();

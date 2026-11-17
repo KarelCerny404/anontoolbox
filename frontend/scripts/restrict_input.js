@@ -4,7 +4,7 @@
 function catchCharacter() {
     var e = event || window.event;
     var key = e.key || e.which;
-    const aliasField = document.getElementById('alias-input');
+    const aliasField = document.getElementById('aliasInput');
 
 
     // If current key is in array of forbidden keys, prevent it
