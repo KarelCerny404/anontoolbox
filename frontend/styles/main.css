@@ -58,7 +58,8 @@ input:focus {
         "email email"
         "input input"
         "toggle toggle"
-        "buttons buttons";
+        "buttons buttons"
+        "popup popup";
     grid-template-columns: 1fr 1fr;
     align-items: center;
     width: fit-content;
@@ -109,4 +110,25 @@ button:hover {
 
 #generateButton {
     grid-column: 2;
+}
+
+#confirmationPopup {
+    display: none;
+    border-radius: 0.5rem;
+    grid-column: span 2;
+    padding: 8px 0px 8px 12px;
+    margin-top: 8px;
+    font-family: 'Roboto';
+    font-size: clamp(16px, 2vw, 24px);
+    color: #cecece;
+}
+
+#confirmationPopup.isConfirm {
+    background-color: #46b14886;
+    border: solid 2px #46884c74;
+}
+
+#confirmationPopup.isError {
+    background-color: #b1464686;
+    border: solid 2px #88464674;
 }
