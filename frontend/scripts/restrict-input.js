@@ -10,7 +10,6 @@ export function catchCharacter() {
     // If current key is in array of forbidden keys, prevent it
     if ([' ', '	', '(', ')', '<', '>', '[', ']', ':', ';', '@', '\\', ',', '\"'].includes(key)) {
         if (e.preventDefault) e.preventDefault();
-        console.log(e.preventDefault);
         e.returnValue = null;
     }
 
