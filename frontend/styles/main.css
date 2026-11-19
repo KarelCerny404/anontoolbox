@@ -114,7 +114,7 @@ button:hover {
 }
 
 #confirmationPopup {
-    display: none;
+    display: block;
     border-radius: 0.5rem;
     grid-column: span 2;
     padding: 8px 12px 8px 12px;
@@ -124,6 +124,13 @@ button:hover {
     color: #cecece;
     min-width: 0;
     overflow-wrap: anywhere;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#confirmationPopup.isVisible {
+    opacity: 1;
+    visibility: visible;
 }
 
 #confirmationPopup.isConfirm {

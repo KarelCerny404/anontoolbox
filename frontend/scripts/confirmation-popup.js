@@ -10,8 +10,8 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function showPopup(status, text, duration) {
     if (status == 'confirm') {
         popup.classList.remove('isError');
+        popup.classList.add('isVisible');
         popup.classList.add('isConfirm');
-        popup.style.display = 'block';
         popup.innerHTML = text;
         if (duration) {
             await sleep(duration*1000);
@@ -20,7 +20,7 @@ export async function showPopup(status, text, duration) {
     } else {
         popup.classList.remove('isConfirm');
         popup.classList.add('isError');
-        popup.style.display = 'block';
+        popup.classList.add('isVisible');
         popup.innerHTML = text;
         if (duration) {
             await sleep(duration*1000);
@@ -33,6 +33,6 @@ export async function showPopup(status, text, duration) {
 /* Manually hide popup, though it's recommended to use duration
  */
 export function hidePopup() {
-    popup.style.display = 'none';
+    popup.classList.remove(isVisible);
     popup.innerHTML = '';
 }
