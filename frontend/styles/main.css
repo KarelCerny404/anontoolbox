@@ -62,7 +62,7 @@ input:focus {
         "popup popup";
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    width: fit-content;
+    width: min(100%, 30rem);
     margin-inline: auto;
     row-gap: clamp(6px, 1vh, 16px);
     column-gap: clamp(4px, 1vw, 10px);
@@ -121,6 +121,8 @@ button:hover {
     font-family: 'Roboto';
     font-size: clamp(16px, 2vw, 24px);
     color: #cecece;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #confirmationPopup.isConfirm {
