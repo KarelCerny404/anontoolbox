@@ -18,6 +18,20 @@
     font-display: swap;
 }
 
+:root {
+    color-scheme: light dark;
+    --bg: #fff;
+    --text: #555;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111;
+        --text: #bbb;
+    }
+}
+
+
 #heading {
     text-align: center;
     font-size: clamp(1.5rem, 10vw, 4.5rem);
@@ -27,17 +41,16 @@
 }
 
 body {
-    color: #f5f5f5;
-    background-color: #121212;
-    background-image: url('../public/assets/background.jpg');
+    color: var(--text);
+    background: var(--bg);
 }
 
 
 /* EMAIL FORM */
 
 input {
-    color: #a1a1a1;
-    background-color: #1a1a1a;
+    color: var(--text);
+    background: var(--bg);
     border: 3px dashed;
     border-radius: 0.5rem;
     outline: none;
@@ -81,7 +94,7 @@ input:focus {
 #aliasToggle {
     grid-area: toggle;
     font-family: 'Roboto';
-    color: #a1a1a1;
+    color: var(--text);
     cursor: pointer;
     user-select: none;
 }
@@ -91,8 +104,8 @@ button {
     display: inline-block;
     font-size: clamp(10px, 2vw, 20px);
     height: 2.5em;
-    color: #a1a1a1;
-    background-color: #1a1a1a;
+    color: var(--text);
+    background: var(--bg);
     border-radius: 0.5rem;
     border: 3px double;
     font-family: 'Roboto';
@@ -101,8 +114,8 @@ button {
 
 button:hover {
     cursor: pointer;
-    background: #f5f5f5;
-    color: #111111;
+    background: var(--text);
+    color: var(--bg);
     transform: translateY(2px);
 }
 
@@ -122,7 +135,7 @@ button:hover {
     margin-top: 8px;
     font-family: 'Roboto';
     font-size: clamp(16px, 2vw, 24px);
-    color: #cecece;
+    color: var(--text);
     min-width: 0;
     overflow-wrap: anywhere;
     opacity: 0;
@@ -135,11 +148,11 @@ button:hover {
 }
 
 #confirmationPopup.isConfirm {
-    background-color: #46b14886;
+    background: #46b14886;
     border: solid 2px #46884c74;
 }
 
 #confirmationPopup.isError {
-    background-color: #b1464686;
+    background: #b1464686;
     border: solid 2px #88464674;
 }
