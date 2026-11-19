@@ -13,6 +13,7 @@ export function checkInputSyntax() {
     if (emailInputValue[0] == '.') return 'email must not begin with a dot (.)';
     if (aliasInputValue[0] == '.') return 'alias must not begin with a dot (.)';
     if (emailInputValue[0] == '@') return 'email must not begin with an at (@)';
+    if (aliasInputValue.length < 3) return 'alias must be 3 characters or longer';
     if (emailInputValue.length < 6) return 'email must be 6 characters or longer';
 
     let atCount = 0;
