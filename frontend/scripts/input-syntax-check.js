@@ -40,6 +40,7 @@ export function checkInputSyntax() {
     if (emailInputValue[atPosition+1] == '-') return 'first character of domain must not be a dash (-)';
     if (emailInputValue[atPosition-1] == '.') return 'last character of local part must not be a dot (.)';
     if (domainDotPosition - atPosition > 64) return 'email domain label must not be longer than 63 characters';
+    if (domainDotPosition == '0' || domainDotPosition < atPosition) return 'email must be in the right format';
 
     for (let i = atPosition; i < emailInputValue.length; i++) {
         if (emailInputValue[i] == '_') return 'email domain part must not contain an underscore (_)';
