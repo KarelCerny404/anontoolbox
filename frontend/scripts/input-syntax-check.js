@@ -16,11 +16,18 @@ export function checkInputSyntax() {
 
     let atCount = 0;
     let atPosition = 0;
+    let domainDotPosition = 0;
 
     for (let i = 0; i < emailInputValue.length; i++) {
         if (emailInputValue[i] == '@') {
             atCount++;
             atPosition = i;
+        }
+
+        if (emailInputValue[i] == '.') {
+            if (atCount == 1) {
+                domainDotPosition = i;
+            }
         }
 
         if (emailInputValue[i] == '.' && emailInputValue[i-1] == '.') return 'email must not contain two or more consequtive dots (..)';
@@ -30,6 +37,7 @@ export function checkInputSyntax() {
     if (atCount > 1 || atCount == 0) return 'email must have exactly one at (@)';
     if (emailInputValue[atPosition+1] == '-') return 'first character of domain must not be a dash (-)';
     if (emailInputValue[atPosition-1] == '.') return 'last character of local part must not be a dot (.)';
+    if (domainDotPosition - atPosition > 64) return 'email domain label must not be longer than 63 characters';
 
     for (let i = atPosition; i < emailInputValue.length; i++) {
         if (emailInputValue[i] == '_') return 'email domain part must not contain an underscore (_)';
