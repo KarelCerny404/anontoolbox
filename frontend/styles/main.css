@@ -22,6 +22,7 @@
     text-align: center;
     font-size: clamp(1.5rem, 10vw, 4.5rem);
     font-family: 'Playfair Display';
+    cursor: pointer;
 }
 
 body {

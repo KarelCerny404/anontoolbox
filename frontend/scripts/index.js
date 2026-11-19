@@ -11,3 +11,5 @@ aliasInput.addEventListener('keydown', catchCharacter);
 setupRandomAlias();
 setupAliasToggle();
 setupGenerateButton();
+
+document.getElementById('heading').addEventListener('click', () => {window.location.href = '.'})
