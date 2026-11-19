@@ -116,7 +116,7 @@ button:hover {
     display: none;
     border-radius: 0.5rem;
     grid-column: span 2;
-    padding: 8px 0px 8px 12px;
+    padding: 8px 12px 8px 12px;
     margin-top: 8px;
     font-family: 'Roboto';
     font-size: clamp(16px, 2vw, 24px);
