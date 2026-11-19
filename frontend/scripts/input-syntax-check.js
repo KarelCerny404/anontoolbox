@@ -1,12 +1,13 @@
 const emailInput = document.getElementById('emailInput');
-const emailInputValue = emailInput.value;
 const aliasInput = document.getElementById('aliasInput');
-const aliasInputValue = aliasInput.value;
 
 /* Check email and alias for illegal characters or sequences
  *
  */
 export function checkInputSyntax() {
+    const emailInputValue = emailInput.value;
+    const aliasInputValue = aliasInput.value;
+
     if (emailInputValue == '') return 'email must not be empty';
     if (aliasInputValue == '') return 'alias must not be empty';
     if (emailInputValue[0] == '.') return 'email must not begin with a dot (.)';
