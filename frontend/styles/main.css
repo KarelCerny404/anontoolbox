@@ -81,6 +81,13 @@ input:focus {
     margin-inline: auto;
     row-gap: clamp(6px, 1vh, 16px);
     column-gap: clamp(4px, 1vw, 10px);
+    align-items: start;
+}
+
+.emailForm input,
+.emailForm button,
+#aliasToggle {
+    margin: 0;
 }
 
 #aliasInput {
