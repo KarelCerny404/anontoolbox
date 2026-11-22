@@ -4,7 +4,8 @@ let words = [];
 /* Load wordlist from wordlistUrl 
  * Generate random words on button click
  * Fill random words to alias input field
- */ 
+ */
+
 export function setupRandomAlias() {
     const randomButton = document.getElementById('randomButton');
     const aliasInput = document.getElementById('aliasInput');

@@ -2,7 +2,7 @@ import { checkInputSyntax } from './input-syntax-check.js';
 import { hidePopup, showPopup } from './confirmation-popup.js';
 
 const generateButton = document.getElementById('generateButton');
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 
 /* Setup generate button to check syntax of entered email and alias
