@@ -1,3 +1,5 @@
+import { checkAliasSyntax } from "./input-syntax-check.js";
+
 const aliasToggle = document.getElementById('aliasToggle');
 const aliasInput = document.getElementById('aliasInput');
 const randomButton = document.getElementById('randomButton');
@@ -12,7 +14,7 @@ const generateButton = document.getElementById('generateButton');
 export function setupAliasToggle() {
     aliasToggle.addEventListener('click', () => {
         if (!aliasInput.disabled) {
-            if (!aliasInput.value) {
+            if (checkAliasSyntax() !== true) {
                 randomButton.click();
             }
             aliasInput.disabled = true;

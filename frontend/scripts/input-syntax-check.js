@@ -5,15 +5,19 @@ const aliasInput = document.getElementById('aliasInput');
  *
  */
 export function checkInputSyntax() {
-    const emailInputValue = emailInput.value;
-    const aliasInputValue = aliasInput.value;
+    let emailSyntax = checkEmailSyntax();
+    let aliasSyntax = checkAliasSyntax();
+    if (aliasSyntax === true && emailSyntax === true) return true;
+    if (aliasSyntax === true) return emailSyntax;
+    return aliasSyntax; 
+}
 
+export function checkEmailSyntax() {
+    const emailInputValue = emailInput.value;
+    
     if (emailInputValue == '') return 'email must not be empty';
-    if (aliasInputValue == '') return 'alias must not be empty';
     if (emailInputValue[0] == '.') return 'email must not begin with a dot (.)';
-    if (aliasInputValue[0] == '.') return 'alias must not begin with a dot (.)';
     if (emailInputValue[0] == '@') return 'email must not begin with an at (@)';
-    if (aliasInputValue.length < 3) return 'alias must be 3 characters or longer';
     if (emailInputValue.length < 6) return 'email must be 6 characters or longer';
 
     let atCount = 0;
@@ -46,10 +50,20 @@ export function checkInputSyntax() {
         if (emailInputValue[i] == '_') return 'email domain part must not contain an underscore (_)';
     }
 
+    return true;
+}
+
+export function checkAliasSyntax() {
+    const aliasInputValue = aliasInput.value;
+
+    if (aliasInputValue == '') return 'alias must not be empty';
+    if (aliasInputValue[0] == '.') return 'alias must not begin with a dot (.)';
+    if (aliasInputValue.length < 3) return 'alias must be 3 characters or longer';
+
     for (let i = 0; i < aliasInputValue.length; i++) {
-        if (emailInputValue[i] == '.' && emailInputValue[i-1] == '.') return 'alias must not contain two or more consequtive dots (..)';
+        if (aliasInputValue[i] == '.' && aliasInputValue[i-1] == '.') return 'alias must not contain two or more consequtive dots (..)';
         if ([' ', ' ', '(', ')', '<', '>', '[', ']', ':', ';', '\\', ',', '\"', '@'].includes(aliasInputValue[i])) return 'alias must not contain illegal characters';
     }
 
-    return true;
+    return true
 }
