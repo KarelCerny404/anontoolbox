@@ -15,25 +15,31 @@ export function setupGenerateButton() {
         let syntaxResp = checkInputSyntax();
 
         if (syntaxResp === true) {
-            let resp = await fetch('https://sb-41b4bqtrxkkv.vercel.run/proxy/8000/api/v1/generate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    email: email,
-                    alias: alias
-                })
-            });
+            try {
+                let resp = await fetch('https://sb-41b4bqtrxkkv.vercel.run/proxy/8000/api/v1/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: email,
+                        alias: alias
+                    })
+                });
 
-            let data = await resp.json();
+                let data = await resp.json();
 
-            if (data.status) {
+                if (data.status) {
+                    hidePopup();
+                    await sleep(200);
+                    showPopup('confirm', 'Email successfully generated, address: ' + data.address);
+                } else {
+                    hidePopup();
+                    await sleep(200);
+                    showPopup('error', data.error);
+                }
+            } catch {
                 hidePopup();
                 await sleep(200);
-                showPopup('confirm', 'Email successfully generated, address: ' + data.address);
-            } else {
-                hidePopup();
-                await sleep(200);
-                showPopup('error', data.error);
+                showPopup('error', 'Failed to call API');
             }
         } else {
             hidePopup();
