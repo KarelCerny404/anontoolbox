@@ -1,7 +1,8 @@
 import { checkInputSyntax } from './input-syntax-check.js';
-import { showPopup } from './confirmation-popup.js';
+import { hidePopup, showPopup } from './confirmation-popup.js';
 
 const generateButton = document.getElementById('generateButton');
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 
 /* Setup generate button to check syntax of entered email and alias
@@ -26,12 +27,18 @@ export function setupGenerateButton() {
             let data = await resp.json();
 
             if (data.status) {
+                hidePopup();
+                await sleep(200);
                 showPopup('confirm', 'Email successfully generated, address: ' + data.address);
             } else {
-                showPopup('error', data.error)
+                hidePopup();
+                await sleep(200);
+                showPopup('error', data.error);
             }
         } else {
-            showPopup('error', syntaxResp)
+            hidePopup();
+            await sleep(200);
+            showPopup('error', syntaxResp);
         }
     });
 }

@@ -33,6 +33,6 @@ export async function showPopup(status, text, duration) {
 /* Manually hide popup, though it's recommended to use duration
  */
 export function hidePopup() {
-    popup.classList.remove(isVisible);
+    popup.classList.remove('isVisible');
     popup.innerHTML = '';
 }
