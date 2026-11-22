@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+from .database import get_session, create_db_and_tables, EmailAlias
+from sqlmodel import Session
+from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 import os
 
@@ -61,7 +64,12 @@ def check_input_syntax(email: str, alias: str) -> bool | str:
     return True
 
 
-app = FastAPI(title="Anontoolbox")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_db_and_tables()
+    yield
+
+app = FastAPI(title="Anontoolbox", lifespan=lifespan)
 EMAIL_DOMAIN = os.getenv("EMAIL_DOMAIN", "example.org")
 
 @app.get("/api/v1/health")
@@ -69,16 +77,28 @@ async def health_check():
     return {"status": "ok"}
 
 @app.post("/api/v1/generate")
-async def generate_alias(data: GenerateRequest):
+def generate_alias(data: GenerateRequest, session: Session = Depends(get_session)):
     resp = check_input_syntax(data.email, data.alias)
     if resp != True:
-        status = False
-        error = resp
-    else:
-        status = True
-        error = False
+        return {
+            "status": False,
+            "error": resp,
+            "address": False
+        }
+
+    address = f"{data.alias}@{EMAIL_DOMAIN}"
+    emailAlias = EmailAlias(
+        alias = address, 
+        email = data.email,
+        active = True
+    )
+
+    session.add(emailAlias)
+    session.commit()
+    session.refresh(emailAlias)
+
     return {
-        "status": status,
-        "error": error,
-        "address": data.alias + "@" + EMAIL_DOMAIN
+        "status": True,
+        "error": False,
+        "address": address
     }
