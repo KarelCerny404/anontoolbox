@@ -19,18 +19,19 @@
 }
 
 :root {
-    color-scheme: light dark;
     --bg: #fff;
     --text: #555;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
+.darkTheme {
         --bg: #111;
         --text: #bbb;
     }
-}
 
+body {
+    color: var(--text);
+    background: var(--bg);
+}
 
 #heading {
     text-align: center;
@@ -38,11 +39,6 @@
     font-family: 'Playfair Display';
     cursor: pointer;
     user-select: none;
-}
-
-body {
-    color: var(--text);
-    background: var(--bg);
 }
 
 
@@ -162,4 +158,30 @@ button:hover {
 #confirmationPopup.isError {
     background: #b1464686;
     border: solid 2px #88464674;
+}
+
+/* THEME SWITCHER */
+
+.themeSwitcher {
+    display: flex;
+    position: absolute;
+    top: min(2%, 25px);
+    right: min(5%, 25px);
+    fill: var(--text);
+}
+
+.themeSwitcher:hover {
+    cursor: pointer;
+}
+
+@media (min-width: 600px) {
+    .themeSwitcher {
+        height: 2.5rem;
+    }
+}
+
+@media (max-width: 599px) {
+    .themeSwitcher {
+        height: 1.5rem;
+    }
 }
