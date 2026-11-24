@@ -1,4 +1,4 @@
-import { checkAliasSyntax } from "./input-syntax-check.js";
+import { checkAliasSyntax } from './input-syntax-check.js';
 
 const aliasToggle = document.getElementById('aliasToggle');
 const aliasInput = document.getElementById('aliasInput');

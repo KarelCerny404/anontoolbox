@@ -13,16 +13,18 @@ export function setupThemeSwitcher() {
     }
 
     if (prefersDarkScheme.matches) {
-        document.body.classList.add('darkTheme')
-        themeSwitcher.src = 'assets/light_mode.svg'
+        document.body.classList.add('darkTheme');
+        themeSwitcher.src = 'assets/light_mode.svg';
     } else {
-        document.body.classList.remove('darkTheme')
+        document.body.classList.remove('darkTheme');
     }
 
     if (themeOverride == 'dark') {
-        document.body.classList.add('darkTheme')
+        document.body.classList.add('darkTheme');
+        themeSwitcher.src = 'assets/light_mode.svg';
     } else if (themeOverride == 'light') {
-        document.body.classList.remove('darkTheme')
+        document.body.classList.remove('darkTheme');
+        themeSwitcher.src = 'assets/dark_mode.svg';
     }
 
     themeSwitcher.addEventListener('click', () => {

@@ -24,9 +24,9 @@
 }
 
 .darkTheme {
-        --bg: #111;
-        --text: #bbb;
-    }
+    --bg: #111;
+    --text: #bbb;
+}
 
 body {
     color: var(--text);
