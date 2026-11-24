@@ -27,7 +27,12 @@ export function setupRandomAlias() {
         try {
             if (words.length === 0) await loadWordlist();
 
-            aliasInput.value = `${randomWord()}-${randomWord()}-${randomWord()}`;
+            if (aliasInput.disabled == true) {
+                aliasInput.placeholder = `${randomWord()}-${randomWord()}-${randomWord()}`;
+            } else {
+                aliasInput.value = `${randomWord()}-${randomWord()}-${randomWord()}`;
+            }
+            
         } catch (err) {
             console.error('Failed to load wordlist:', err);
         }

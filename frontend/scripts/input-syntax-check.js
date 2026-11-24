@@ -4,17 +4,15 @@ const aliasInput = document.getElementById('aliasInput');
 /* Check email and alias for illegal characters or sequences
  *
  */
-export function checkInputSyntax() {
-    let emailSyntax = checkEmailSyntax();
-    let aliasSyntax = checkAliasSyntax();
+export function checkInputSyntax(emailInputValue, aliasInputValue) {
+    let emailSyntax = checkEmailSyntax(emailInputValue);
+    let aliasSyntax = checkAliasSyntax(aliasInputValue);
     if (aliasSyntax === true && emailSyntax === true) return true;
     if (aliasSyntax === true) return emailSyntax;
     return aliasSyntax; 
 }
 
-export function checkEmailSyntax() {
-    const emailInputValue = emailInput.value;
-    
+export function checkEmailSyntax(emailInputValue) {
     if (emailInputValue == '') return 'email must not be empty';
     if (emailInputValue[0] == '.') return 'email must not begin with a dot (.)';
     if (emailInputValue[0] == '@') return 'email must not begin with an at (@)';
@@ -53,9 +51,7 @@ export function checkEmailSyntax() {
     return true;
 }
 
-export function checkAliasSyntax() {
-    const aliasInputValue = aliasInput.value;
-
+export function checkAliasSyntax(aliasInputValue) {
     if (aliasInputValue == '') return 'alias must not be empty';
     if (aliasInputValue[0] == '.') return 'alias must not begin with a dot (.)';
     if (aliasInputValue.length < 3) return 'alias must be 3 characters or longer';

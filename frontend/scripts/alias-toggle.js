@@ -14,22 +14,22 @@ const generateButton = document.getElementById('generateButton');
 export function setupAliasToggle() {
     aliasToggle.addEventListener('click', () => {
         if (!aliasInput.disabled) {
-            if (checkAliasSyntax() !== true) {
+            if (checkAliasSyntax(aliasInput.value) !== true) {
                 randomButton.click();
             }
             aliasInput.disabled = true;
-            aliasInput.style.color = '#636363';
             randomButton.style.display = 'none';
             generateButton.style.gridColumn = 'span 2';
+            aliasInput.placeholder = aliasInput.value;
+            aliasInput.value = '';
         } else {
             aliasInput.disabled = false;
             aliasInput.style.color = '';
             randomButton.style.display = '';
             generateButton.style.gridColumn = '';
+            aliasInput.value = aliasInput.placeholder;
+            aliasInput.placeholder = '';
         }
     });
-    if (aliasInput.disabled) {
-        aliasToggle.click();
-    }
     aliasToggle.click();
 }

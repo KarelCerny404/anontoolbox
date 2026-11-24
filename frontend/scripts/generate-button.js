@@ -2,6 +2,7 @@ import { checkInputSyntax } from './input-syntax-check.js';
 import { hidePopup, showPopup } from './confirmation-popup.js';
 
 const generateButton = document.getElementById('generateButton');
+const aliasInput = document.getElementById('aliasInput');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 
@@ -10,9 +11,14 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
  */
 export function setupGenerateButton() {
     generateButton.addEventListener('click', async () => {
-        let alias = document.getElementById('aliasInput').value;
+        let alias = '';
+        if (aliasInput.disabled == true) {
+            alias = aliasInput.placeholder;
+        } else {
+            alias = aliasInput.value;
+        }
         let email = document.getElementById('emailInput').value;
-        let syntaxResp = checkInputSyntax();
+        let syntaxResp = checkInputSyntax(email, alias);
 
         if (syntaxResp === true) {
             try {
