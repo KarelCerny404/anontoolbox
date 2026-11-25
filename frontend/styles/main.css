@@ -39,6 +39,8 @@ body {
     font-family: 'Playfair Display';
     cursor: pointer;
     user-select: none;
+    width: fit-content;
+    margin: 5vh auto 5vh auto;
 }
 
 
