@@ -3,6 +3,7 @@ from .database import get_session, create_db_and_tables, EmailAlias
 from sqlmodel import Session
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
+from sqlalchemy import select
 import os
 
 class GenerateRequest(BaseModel):
@@ -63,6 +64,14 @@ def check_input_syntax(email: str, alias: str) -> bool | str:
 
     return True
 
+def check_alias_existence(session: Session, alias: str) -> bool:
+    stmt = select(EmailAlias).where(EmailAlias.alias == alias)
+    resp = session.scalars(stmt).all()
+    if (resp == []):
+        return True
+    else:
+        return False
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -78,15 +87,25 @@ async def health_check():
 
 @app.post("/api/v1/generate")
 def generate_alias(data: GenerateRequest, session: Session = Depends(get_session)):
-    resp = check_input_syntax(data.email, data.alias)
-    if resp != True:
+    syntaxResp = check_input_syntax(data.email, data.alias)
+    if syntaxResp != True:
         return {
             "status": False,
-            "error": resp,
+            "error": syntaxResp,
             "address": False
         }
 
     address = f"{data.alias}@{EMAIL_DOMAIN}"
+
+    existResp = check_alias_existence(session, address)
+
+    if (existResp == False):
+        return {
+            "status": False,
+            "error": "Alias already generated, try other one",
+            "address": address
+        }
+
     emailAlias = EmailAlias(
         alias = address, 
         email = data.email,
