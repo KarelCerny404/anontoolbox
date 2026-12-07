@@ -22,7 +22,7 @@ export function setupGenerateButton() {
 
         if (syntaxResp === true) {
             try {
-                let resp = await fetch('https://sb-41b4bqtrxkkv.vercel.run/proxy/8000/api/v1/generate', {
+                let resp = await fetch('/proxy/api/v1/generate', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

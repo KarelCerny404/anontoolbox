@@ -4,7 +4,7 @@ from sqlmodel import Session
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
 from sqlalchemy import select
-import os
+import os 
 
 class GenerateRequest(BaseModel):
     email: str

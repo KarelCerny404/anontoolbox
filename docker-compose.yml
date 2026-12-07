@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/dockerfile
+    container_name: anontoolbox_backend
+    restart: unless-stopped
+    volumes:
+      - ./database.db:/app/database.db
+
+    environment:
+      - DATABASE_URL=sqlite:////app/data/database.sqlite
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: nginx/dockerfile
+    container_name: anontoolbox_frontend
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-81}:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

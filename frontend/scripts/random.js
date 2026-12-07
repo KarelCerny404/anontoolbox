@@ -1,4 +1,4 @@
-const wordlistUrl = '../public/assets/wordlist.txt'; // URL of wordlist
+const wordlistUrl = '/public/assets/wordlist.txt'; // URL of wordlist
 let words = [];
 
 /* Load wordlist from wordlistUrl 
