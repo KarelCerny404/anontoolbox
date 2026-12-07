@@ -1,17 +1,38 @@
-from collections.abc import Generator
-from sqlmodel import Field, Session, SQLModel, create_engine
+import sqlite3
 
-engine = create_engine("sqlite:///database.db")
+__all__ = ["create_table", "query", "dml"]
 
-class EmailAlias(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    alias: str
-    email: str
-    active: bool = True
+def connect():
+    con = sqlite3.connect("database.db")
+    cur = con.cursor()
+    return con, cur
 
-def create_db_and_tables():
-    SQLModel.metadata.create_all(engine)
+def create_table():
+    con, cur = connect()
+    try:
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS user (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                alias TEXT,
+                email TEXT
+            )
+        """)
+        con.commit()
+    finally:
+        con.close()
 
-def get_session() -> Generator[Session, None, None]:
-    with Session(engine) as session:
-        yield session 
+def query(query, params=()):
+    con, cur = connect()
+    try:
+        resp = cur.execute(query, params)
+        return resp.fetchall()
+    finally:
+        con.close()
+
+def dml(dml, params=()):
+    con, cur = connect()
+    try:
+        cur.execute(dml, params)
+        con.commit()
+    finally:
+        con.close()

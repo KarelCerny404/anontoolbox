@@ -1,93 +1,24 @@
-from contextlib import asynccontextmanager
-from .database import get_session, create_db_and_tables, EmailAlias
-from sqlmodel import Session
-from fastapi import Depends, FastAPI
-from pydantic import BaseModel
-from sqlalchemy import select
-import os
+from . import database, resend, input_handle
+from fastapi import FastAPI
+import os 
 
-class GenerateRequest(BaseModel):
-    email: str
-    alias: str
+DOMAIN_NAME = os.getenv("DOMAIN_NAME")
 
-def check_input_syntax(email: str, alias: str) -> bool | str:
-    if email == "":
-        return "email must not be empty"
-    if alias == "":
-        return "alias must not be empty"
-    if email[0] == ".":
-        return "email must not begin with a dot (.)"
-    if alias[0] == ".":
-        return "alias must not begin with a dot (.)"
-    if email[0] == "@":
-        return "email must not begin with an at (@)"
-    if len(alias) < 3:
-        return "alias must be 3 characters or longer"
-    if len(email) < 6:
-        return "email must be 6 characters or longer"
-    if ".." in email:
-        return "email must not contain two or more consequtive dots (..)"
-    if ".." in alias:
-        return "alias must not contain two or more consequtive dots (..)"
-    
-    illegal_email_chars = set(" \t()< >[]:;\\,\"".replace(" ", ""))
+database.create_table()
 
-    if any(char in illegal_email_chars for char in email):
-        return "email must not contain illegal characters"
-
-    if email.count("@") != 1:
-        return "email must contain exactly 1 at (@)"
-
-    at_position = email.index("@")
-    domain = email[at_position + 1:]
-    local_part = email[:at_position]
-
-    if domain.startswith("-"):
-        return "first character of domain must not be a dash (-)"
-
-    if domain.endswith("."):
-        return "last character of domain must not be a dot (.)"
-
-    domain_label = domain.split(".", 1)[0]
-    if len(domain_label) > 63:
-        return "email domain label must not be longer than 63 characters"
-
-    if "." not in domain:
-        return "email must be in the right format"
-
-    if "_" in domain:
-        return "email domain part must not contain an underscore (_)"
-    
-    illegal_alias_chars = set(" \t()< >[]:;\\,\\\"@".replace(" ", ""))
-    if any(char in illegal_alias_chars for char in alias):
-        return "alias must not contain illegal characters"
-
-    return True
-
-def check_alias_existence(session: Session, alias: str) -> bool:
-    stmt = select(EmailAlias).where(EmailAlias.alias == alias)
-    resp = session.scalars(stmt).all()
-    if (resp == []):
-        return True
-    else:
-        return False
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    create_db_and_tables()
-    yield
-
-app = FastAPI(title="Anontoolbox", lifespan=lifespan)
-EMAIL_DOMAIN = os.getenv("EMAIL_DOMAIN", "example.org")
+app = FastAPI(title="Anontoolbox")
 
 @app.get("/api/v1/health")
 async def health_check():
     return {"status": "ok"}
 
 @app.post("/api/v1/generate")
-def generate_alias(data: GenerateRequest, session: Session = Depends(get_session)):
-    syntaxResp = check_input_syntax(data.email, data.alias)
+def generate_alias(data: dict[str, Any]):
+    email = data.get("email")
+    alias = data.get("alias")
+    address = f"{alias}@{DOMAIN_NAME}"
+
+    syntaxResp = input_handle.check_syntax(email, alias)
     if syntaxResp != True:
         return {
             "status": False,
@@ -95,29 +26,45 @@ def generate_alias(data: GenerateRequest, session: Session = Depends(get_session
             "address": False
         }
 
-    address = f"{data.alias}@{EMAIL_DOMAIN}"
+    resp = database.query("""
+        SELECT id
+        FROM user
+        WHERE alias = ?
+    """, (alias,))
 
-    existResp = check_alias_existence(session, address)
+    if resp:
+        existResp = False
+    else:
+        existResp = True
 
-    if (existResp == False):
+    if not existResp:
         return {
             "status": False,
-            "error": "Alias already generated, try other one",
+            "error": "Alias already used, try other one",
             "address": address
         }
 
-    emailAlias = EmailAlias(
-        alias = address, 
-        email = data.email,
-        active = True
-    )
-
-    session.add(emailAlias)
-    session.commit()
-    session.refresh(emailAlias)
+    database.dml("""
+        INSERT INTO user (alias, email)
+        VALUES (?, ?)
+    """, (alias, email))
 
     return {
         "status": True,
         "error": False,
         "address": address
     }
+
+@app.post("/api/v1/webhook/receive")
+def forward_email(dataObject: dict[str, Any]):
+    id = dataObject["data"]["email_id"]
+    to = dataObject["data"]["to"]
+    for receiver in to:
+        alias = receiver[0:receiver.index("@")]
+        emailRow = database.query("""
+            SELECT email
+            FROM user
+            WHERE alias = ?
+        """, (alias,))
+        email = emailRow[0][0]
+        resend.forward(id, receiver, email)
